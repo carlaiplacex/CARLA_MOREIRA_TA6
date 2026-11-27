@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block titulo %}Formulario de Nombres{% endblock %}
+
+{% block contenido %}
+<div class="tarjeta centrada">
+    <form method="POST" action="{{ url_for('ejercicio2') }}">
+        <label for="nombre1">Nombre 1:</label>
+        <input type="text" id="nombre1" name="nombre1" value="{{ valores.nombre1 }}" required>
+
+        <label for="nombre2">Nombre 2:</label>
+        <input type="text" id="nombre2" name="nombre2" value="{{ valores.nombre2 }}" required>
+
+        <label for="nombre3">Nombre 3:</label>
+        <input type="text" id="nombre3" name="nombre3" value="{{ valores.nombre3 }}" required>
+
+        <button type="submit" class="boton">Enviar</button>
+    </form>
+
+    {% if errores %}
+    <div class="aviso">
+        {% for error in errores %}
+        <p>✿ {{ error }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if ganadores %}
+    <div class="resultado">
+        {% if ganadores|length == 1 %}
+        <p>El nombre con mayor cantidad de caracteres es : {{ ganadores[0] }}</p>
+        <p>El nombre tiene : {{ cantidad }} caracteres</p>
+        {% else %}
+        <p>Los nombres con mayor cantidad de caracteres son : {{ ganadores|join(' y ') }}</p>
+        <p>Cada nombre tiene : {{ cantidad }} caracteres</p>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <a class="volver" href="{{ url_for('index') }}">← Volver al menú</a>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block titulo %}Formulario de Notas{% endblock %}
+
+{% block contenido %}
+<div class="tarjeta">
+    <h1>Formulario de Notas</h1>
+
+    <form method="POST" action="{{ url_for('ejercicio1') }}">
+        <label for="nota1">Nota 1:</label>
+        <input type="text" id="nota1" name="nota1" value="{{ valores.nota1 }}" required>
+
+        <label for="nota2">Nota 2:</label>
+        <input type="text" id="nota2" name="nota2" value="{{ valores.nota2 }}" required>
+
+        <label for="nota3">Nota 3:</label>
+        <input type="text" id="nota3" name="nota3" value="{{ valores.nota3 }}" required>
+
+        <label for="asistencia">Asistencia (%):</label>
+        <input type="text" id="asistencia" name="asistencia" value="{{ valores.asistencia }}" required>
+
+        <button type="submit" class="boton">Enviar</button>
+    </form>
+
+    {% if errores %}
+    <div class="aviso">
+        {% for error in errores %}
+        <p>✿ {{ error }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if promedio is not none %}
+    <div class="resultado">
+        <p>{{ promedio }}</p>
+        <p class="{{ 'aprobado' if estado == 'APROBADO' else 'reprobado' }}">{{ estado }}</p>
+    </div>
+    {% endif %}
+
+    <a class="volver" href="{{ url_for('index') }}">← Volver al menú</a>
+</div>
+{% endblock %}

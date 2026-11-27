@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block titulo %}Historial{% endblock %}
+
+{% block contenido %}
+<div class="tarjeta ancha">
+    <h1>Historial de cálculos</h1>
+    <p class="nota">
+        Los registros se guardan en una lista de Python en memoria, por eso se borran
+        cuando se detiene el servidor.
+    </p>
+
+    <nav class="filtros">
+        <a href="{{ url_for('ver_historial') }}" class="{{ 'activo' if not filtro }}">Todos</a>
+        <a href="{{ url_for('filtrar_historial', tipo='notas') }}" class="{{ 'activo' if filtro == 'notas' }}">Ejercicio 1</a>
+        <a href="{{ url_for('filtrar_historial', tipo='nombres') }}" class="{{ 'activo' if filtro == 'nombres' }}">Ejercicio 2</a>
+    </nav>
+
+    {% if registros %}
+    <table>
+        <thead>
+            <tr>
+                <th>N°</th>
+                <th>Ejercicio</th>
+                <th>Datos ingresados</th>
+                <th>Resultado</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for posicion, registro in registros %}
+            <tr>
+                <td>{{ posicion + 1 }}</td>
+                <td>{{ registro.ejercicio }}</td>
+                <td>{{ registro.datos }}</td>
+                <td>{{ registro.resultado }}</td>
+                <td>
+                    <form method="POST" action="{{ url_for('borrar_registro', posicion=posicion) }}">
+                        <button type="submit" class="boton-borrar">Borrar</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <form method="POST" action="{{ url_for('borrar_historial') }}" class="borrar-todo">
+        <button type="submit" class="boton">Borrar todo el historial</button>
+    </form>
+    {% else %}
+    <p class="vacio">❀ Todavía no hay cálculos guardados.</p>
+    {% endif %}
+
+    <a class="volver" href="{{ url_for('index') }}">← Volver al menú</a>
+</div>
+{% endblock %}
+
+{% block pie %}{% endblock %}
